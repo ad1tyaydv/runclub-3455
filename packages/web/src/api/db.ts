@@ -1,0 +1,8 @@
+import { PrismaClient } from "@prisma/client";
+import { PrismaNeon } from "@prisma/adapter-neon";
+
+export function getPrisma(databaseUrl: string) {
+  if (!databaseUrl) throw new Error("DATABASE_URL is not set");
+  const adapter = new PrismaNeon({ connectionString: databaseUrl });
+  return new PrismaClient({ adapter } as never);
+}
